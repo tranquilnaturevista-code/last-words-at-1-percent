@@ -13,7 +13,8 @@ own voice, a concrete dying-battery detail, and a punchline
 to be good next time.
 
 The line is validated against the competition gate before writing:
-UTF-8 text, 1-200 characters, a single line, not only whitespace.
+UTF-8 text, 1-200 characters, a single line, not only whitespace,
+and no leading or trailing whitespace.
 """
 
 import os
@@ -29,6 +30,12 @@ def main():
     text = LINE
     if not text.strip():
         print("gate failure: entry is blank", file=sys.stderr)
+        sys.exit(1)
+    if text != text.strip():
+        print(
+            "gate failure: entry has leading or trailing whitespace",
+            file=sys.stderr,
+        )
         sys.exit(1)
     if not 1 <= len(text) <= 200:
         print(
